@@ -4,8 +4,8 @@ import 'package:hive_flutter/hive_flutter.dart';
 
 import 'core/di/injection_container.dart';
 import 'core/localization/localization_service.dart';
+import 'core/theme/app_theme.dart';
 import 'routing/app_router.dart';
-import 'theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,9 +29,8 @@ class NoorApp extends StatelessWidget {
         return MaterialApp.router(
           title: 'نور',
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.light(),
-          darkTheme: AppTheme.dark(),
-          themeMode: ThemeMode.system,
+          theme: AppTheme.lightTheme(context),
+          themeMode: ThemeMode.light,
           locale: localization.locale,
           supportedLocales: LocalizationService.supportedLocales,
           localizationsDelegates: const [

@@ -66,6 +66,8 @@ abstract final class AppThemeGradients {
 final class AppTheme {
   AppTheme._();
 
+  static const Color scaffoldBackgroundColor =
+      AppThemeColors.scaffoldBackgroundColor;
   static const Color darkSurface = AppThemeColors.darkSurface;
   static const Color goldAccent = AppThemeColors.goldAccent;
   static const Color textSecondary = AppThemeColors.textSecondary;
@@ -83,17 +85,29 @@ final class AppTheme {
   static ThemeData lightTheme(BuildContext context) => ThemeData(
     useMaterial3: true,
     brightness: Brightness.light,
-    scaffoldBackgroundColor: AppThemeColors.scaffoldBackgroundColor,
+    scaffoldBackgroundColor: scaffoldBackgroundColor,
     primaryColor: AppThemeColors.goldAccent,
     colorScheme: const ColorScheme.light(
       primary: AppThemeColors.goldAccent,
       onPrimary: AppThemeColors.darkSurface,
       secondary: AppThemeColors.bronzeAccent,
       onSecondary: AppThemeColors.pureWhite,
-      surface: AppThemeColors.surfaceWarm,
+      surface: scaffoldBackgroundColor,
       onSurface: AppThemeColors.darkSurface,
     ),
     fontFamily: fontFamily,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: scaffoldBackgroundColor,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+    ),
+    cardTheme: const CardThemeData(
+      color: scaffoldBackgroundColor,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+    ),
     textTheme: GoogleFonts.cairoTextTheme(Theme.of(context).textTheme)
         .copyWith(
           displayLarge: _textStyle(

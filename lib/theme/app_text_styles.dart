@@ -7,7 +7,7 @@ abstract final class AppTextStyles {
   static const displayLarge = TextStyle(
     fontFamily: AppFonts.primary,
     fontFamilyFallback: [AppFonts.fallback],
-    fontSize: 32,
+    fontSize: 60,
     fontWeight: FontWeight.w700,
     height: 1.25,
   );
@@ -87,6 +87,7 @@ abstract final class AppTextStyles {
     fontWeight: FontWeight.w600,
     height: 1.30,
   );
+
   static const labelSmall = TextStyle(
     fontFamily: AppFonts.primary,
     fontFamilyFallback: [AppFonts.fallback],

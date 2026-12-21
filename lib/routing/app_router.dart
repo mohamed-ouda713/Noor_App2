@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:noor_app/features/tasbeeh/presentation/screens/tasbeeh_screen.dart';
 
 import 'route_names.dart';
 
 final appRouter = GoRouter(
-  initialLocation: RouteNames.home,
+  initialLocation: RouteNames.tasbeeh,
   routes: [
     GoRoute(
       path: RouteNames.home,
@@ -20,7 +21,7 @@ final appRouter = GoRouter(
     GoRoute(
       path: RouteNames.tasbeeh,
       name: RouteNames.tasbeehName,
-      builder: (context, state) => const FeaturePlaceholder(title: 'التسبيح'),
+      builder: (context, state) => const TasbeehScreen(),
     ),
     GoRoute(
       path: RouteNames.quran,

@@ -53,4 +53,26 @@ abstract final class AppStrings {
   static const String greatAndForbearingDhikr =
       'لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ';
   static const String sayyidAlIstighfar = 'سيد الاستغفار';
+
+  // Tasbeeh
+  static const String tasbeehTitle = 'المسبحة الإلكترونية';
+  static const String tasbeehSubtitle = 'ذكرٌ وطمأنينة';
+  static const String tasbeehReset = 'إعادة التسبيح';
+  static const String tasbeehCustomTarget = 'هدف مخصص';
+  static const String tasbeehCustomTargetHint = 'أدخل عدد التسبيحات';
+  static const String cancel = 'إلغاء';
+  static const String save = 'حفظ';
+  static const String tasbeehPressHint = 'اضغط للتسبيح';
+  static const String tasbeehGoalLabel = 'الهدف:';
+  static const String tasbeehCustom = 'مخصص';
+  static const String subhanAllah = 'سبحان الله';
+  static const String alhamdulillah = 'الحمد لله';
+  static const String allahuAkbar = 'الله أكبر';
+  static const String navMinimumItems = 'يجب تمرير عنصرين على الأقل في الشريط';
+  static const String navQuran = 'القرآن';
+  static const String navPrayer = 'الصلاة';
+  static const String tapToTasbeeh = 'اضغط للتسبيح';
+
+  static String tasbeehGoalProgress(int currentCount, int targetCount) =>
+      '$currentCount من $targetCount • الهدف: $targetCount تسبيحة';
 }

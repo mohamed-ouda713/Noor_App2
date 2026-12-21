@@ -1,132 +1,126 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../theme/app_text_styles.dart';
+import 'package:noor_app/theme/app_colors.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   const CustomAppBar({
     super.key,
-    this.title,
-    this.subtitle,
-    this.style,
-    this.showBackButton = true,
-    this.onBackPressed,
-    this.trailing,
-    this.leading,
+    required this.title,
+    required this.subtitle,
+    this.onBack,
+    this.onSettings,
+    this.iconSize,
+    this.iconColor = AppColors.appBarIcon,
+    this.backgroundColor,
+    this.leadingIcon,
+    this.titleStyle,
+    this.subtitleStyle,
+    this.trailingIcon,
+    this.leadingBackgroundColor,
+    this.trailingBackgroundColor,
   });
 
-  final String? title;
-  final String? subtitle;
-  final TextStyle? style;
-  final bool showBackButton;
-  final VoidCallback? onBackPressed;
-  final Widget? trailing;
-  final Widget? leading;
+  final String title;
+  final String subtitle;
+  final VoidCallback? onBack;
+  final VoidCallback? onSettings;
+  final double? iconSize;
+  final Color iconColor;
+
+  /// Override only for an intentional app-bar background exception.
+  final Color? backgroundColor;
+  final IconData? leadingIcon;
+  final TextStyle? titleStyle;
+  final TextStyle? subtitleStyle;
+  final IconData? trailingIcon;
+  final Color? leadingBackgroundColor;
+  final Color? trailingBackgroundColor;
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(84);
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
-    final resolvedLeading =
-        leading ??
-        (showBackButton
-            ? CustomAppBarButton(
-                icon: isRtl ? Icons.arrow_forward : Icons.arrow_back,
-                tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                onPressed: onBackPressed ?? () => _pop(context),
-              )
-            : null);
+    final borderColor = iconColor.withValues(alpha: 0.14);
 
     return Material(
-      color: theme.colorScheme.surface,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        child: Row(
-          children: [
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: resolvedLeading,
-              ),
+      color: backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
+      child: Row(
+        children: [
+          _CircleActionButton(
+            backgroundColor: leadingBackgroundColor,
+            icon: leadingIcon ?? Icons.arrow_forward,
+            size: iconSize ?? 22.0,
+            color: iconColor,
+            borderColor: borderColor,
+            onPressed: onBack ?? () => Navigator.maybePop(context),
+          ),
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: titleStyle,
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: subtitleStyle,
+                ),
+              ],
             ),
-            Expanded(
-              flex: 3,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (title != null)
-                    Text(
-                      title!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style:
-                          style ??
-                          theme.textTheme.titleLarge ??
-                          AppTextStyles.headlineSmall,
-                    ),
-                  if (subtitle != null && subtitle!.trim().isNotEmpty)
-                    Text(
-                      subtitle!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall,
-                    ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: trailing,
-              ),
-            ),
-          ],
-        ),
+          ),
+          _CircleActionButton(
+            backgroundColor: trailingBackgroundColor,
+            icon: trailingIcon ?? Icons.settings_outlined,
+            size: iconSize ?? 22.0,
+            color: iconColor,
+            borderColor: borderColor,
+            onPressed: onSettings ?? () {},
+          ),
+        ],
       ),
     );
   }
-
-  void _pop(BuildContext context) {
-    final router = GoRouter.of(context);
-    if (router.canPop()) {
-      router.pop();
-    } else {
-      Navigator.of(context).maybePop();
-    }
-  }
 }
 
-class CustomAppBarButton extends StatelessWidget {
-  const CustomAppBarButton({
-    super.key,
+class _CircleActionButton extends StatelessWidget {
+  const _CircleActionButton({
     required this.icon,
+    required this.size,
+    required this.color,
+    required this.borderColor,
     required this.onPressed,
-    this.tooltip,
+    this.backgroundColor,
   });
 
   final IconData icon;
-  final VoidCallback? onPressed;
-  final String? tooltip;
+  final double size;
+  final Color color;
+  final Color borderColor;
+  final VoidCallback onPressed;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return IconButton(
-      onPressed: onPressed,
-      tooltip: tooltip,
-      style: IconButton.styleFrom(
-        backgroundColor: colorScheme.surfaceContainerHighest,
-        foregroundColor: colorScheme.onSurface,
-        shape: const CircleBorder(),
+    return Container(
+      padding: const EdgeInsets.all(4.0),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: backgroundColor ?? Colors.transparent,
+        border: Border.all(color: borderColor, width: 1.2),
       ),
-      icon: Icon(icon),
+      child: IconButton(
+        onPressed: onPressed,
+        icon: Icon(icon, size: size, color: color),
+        padding: EdgeInsets.zero,
+      ),
     );
   }
 }
