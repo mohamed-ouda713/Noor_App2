@@ -1,6 +1,6 @@
-import 'package:flutter_svg/flutter_svg.dart';
+ 
 import 'package:material_ui/material_ui.dart';
-import 'package:noor_app/core/constants/assets.dart';
+ 
 
 class SurahCard extends StatelessWidget implements PreferredSizeWidget {
   const SurahCard({
